@@ -1,0 +1,341 @@
+{
+  "scope": "Post hoc analysis of existing Confirmation001 runs; no new solver runs.",
+  "input_hashes": {
+    "archive": "f72b59fb0eda3eb6f63521ca9d61908a8ada7213b3202d130d1ed43c4c7f2e17",
+    "batch": "25a2ed437ee5873bef370a0a77dc085b8c67315375351782e2930e1c13e67411",
+    "config": "7983dbd292c5bf262b0fed3c6526d4bb970b9f13fb22d0f41ea675a52721bc5f",
+    "run_manifest_index": "8c12b12bc1414a164b2ead1433f539b2cf5a7c2d19626f093a564b8f4a6c51c9",
+    "bootstrap_audit": "28cd0d2b856ee814a1cdd9decd22594b1a40ae97dea918b0a1c227f24e2308a9",
+    "frozen_solver_commit": "bb4f6cfd6655a445f7732b60cfd64148e2d1533d",
+    "frozen_binary": "f59ed81739e38c83a292872ac264fcad191b6007f61f102f50b0b4b1f8d896d5",
+    "analysis_script": "c559985c286e62214f7a34b942e3be399090d65d5ebc688e298c3b5a3e2e86c2",
+    "audit_dependency": "8bea1d674aceb99f72c929e59b7793f8f6b3f985622f353c1dd484250326718b"
+  },
+  "runs_verified": 300,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 2027,
+    "draw_plan_sha256": "53e0fb2cd7e81e119c129bc3baf87ac1eb478b07863db0ddd748c16a1cd116f0"
+  },
+  "turnover_denominator": "Sum of prepares minus one per run. Whole-run diagnostics.",
+  "local_discounted_evidence_combined": 145407.30810431653,
+  "local_decision_logs_enabled": 0,
+  "table7_repair_counts": {
+    "base-hard-reset": {
+      "runs": 50,
+      "all_strict_improvements_per_run": 1011.74,
+      "conditional_table_successes_per_run": 457.2,
+      "outside_table_improvements_per_run": 554.54
+    },
+    "id-retain": {
+      "runs": 50,
+      "all_strict_improvements_per_run": 1010.7,
+      "conditional_table_successes_per_run": 456.06,
+      "outside_table_improvements_per_run": 554.64
+    },
+    "id-uniform90": {
+      "runs": 50,
+      "all_strict_improvements_per_run": 1023.3,
+      "conditional_table_successes_per_run": 464.24,
+      "outside_table_improvements_per_run": 559.06
+    },
+    "a-local-light": {
+      "runs": 50,
+      "all_strict_improvements_per_run": 1011.22,
+      "conditional_table_successes_per_run": 456.02,
+      "outside_table_improvements_per_run": 555.2
+    }
+  },
+  "maps": [
+    {
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "cases": [
+        "random-random-6",
+        "random-random-7",
+        "random-random-8",
+        "random-random-9",
+        "random-random-10",
+        "random-random-11",
+        "random-random-12",
+        "random-random-13"
+      ],
+      "d60_vs_base": {
+        "id-retain": {
+          "candidate_mean": 2707.5625,
+          "reference_mean": 2754.875,
+          "absolute_difference": -47.3125,
+          "point_estimate": -1.7174100458278496,
+          "ci_lower": -3.110230572342894,
+          "ci_upper": -0.5676421366864193
+        },
+        "a-local-light": {
+          "candidate_mean": 2750.5,
+          "reference_mean": 2754.875,
+          "absolute_difference": -4.375,
+          "point_estimate": -0.15880938336585437,
+          "ci_lower": -1.571639471190141,
+          "ci_upper": 1.2626492843468062
+        }
+      },
+      "turnover": {
+        "base-hard-reset": {
+          "candidate_transitions": 1047303,
+          "any_ordered_list_change": 3250,
+          "any_membership_change": 1251,
+          "ordered_list_change_percent": 0.3103208908978586,
+          "membership_change_percent": 0.11944967215791419
+        },
+        "id-retain": {
+          "candidate_transitions": 1015083,
+          "any_ordered_list_change": 3270,
+          "any_membership_change": 1260,
+          "ordered_list_change_percent": 0.32214114510833103,
+          "membership_change_percent": 0.12412778068394408
+        },
+        "id-uniform90": {
+          "candidate_transitions": 1013250,
+          "any_ordered_list_change": 3108,
+          "any_membership_change": 1178,
+          "ordered_list_change_percent": 0.3067357512953368,
+          "membership_change_percent": 0.11625956081914632
+        },
+        "a-local-light": {
+          "candidate_transitions": 1018393,
+          "any_ordered_list_change": 3211,
+          "any_membership_change": 1232,
+          "ordered_list_change_percent": 0.3153006746904191,
+          "membership_change_percent": 0.12097490850781574
+        }
+      }
+    },
+    {
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "cases": [
+        "ost-random-6",
+        "ost-random-7",
+        "ost-random-8",
+        "ost-random-9",
+        "ost-random-10",
+        "ost-random-11",
+        "ost-random-12",
+        "ost-random-13"
+      ],
+      "d60_vs_base": {
+        "id-retain": {
+          "candidate_mean": 4697.6875,
+          "reference_mean": 4460.0625,
+          "absolute_difference": 237.625,
+          "point_estimate": 5.327840136769391,
+          "ci_lower": -6.473905731602653,
+          "ci_upper": 15.867811178902258
+        },
+        "a-local-light": {
+          "candidate_mean": 4590.9375,
+          "reference_mean": 4460.0625,
+          "absolute_difference": 130.875,
+          "point_estimate": 2.934375919619958,
+          "ci_lower": -4.999618931483885,
+          "ci_upper": 9.500156180625652
+        }
+      },
+      "turnover": {
+        "base-hard-reset": {
+          "candidate_transitions": 49181,
+          "any_ordered_list_change": 4565,
+          "any_membership_change": 1627,
+          "ordered_list_change_percent": 9.282039812122568,
+          "membership_change_percent": 3.308188121429007
+        },
+        "id-retain": {
+          "candidate_transitions": 47901,
+          "any_ordered_list_change": 4620,
+          "any_membership_change": 1685,
+          "ordered_list_change_percent": 9.644892590968873,
+          "membership_change_percent": 3.517671864887998
+        },
+        "id-uniform90": {
+          "candidate_transitions": 48508,
+          "any_ordered_list_change": 4739,
+          "any_membership_change": 1666,
+          "ordered_list_change_percent": 9.769522552980952,
+          "membership_change_percent": 3.434485033396553
+        },
+        "a-local-light": {
+          "candidate_transitions": 46964,
+          "any_ordered_list_change": 4525,
+          "any_membership_change": 1721,
+          "ordered_list_change_percent": 9.63503960480368,
+          "membership_change_percent": 3.664508985605996
+        }
+      }
+    },
+    {
+      "map": "experiments/data/aamas2027/Paris_1_256.map",
+      "cases": [
+        "paris-random-6",
+        "paris-random-7",
+        "paris-random-8"
+      ],
+      "d60_vs_base": {
+        "id-retain": {
+          "candidate_mean": 765.1666666666666,
+          "reference_mean": 771.1666666666666,
+          "absolute_difference": -6.0,
+          "point_estimate": -0.7780419278149986,
+          "ci_lower": -23.087621696801108,
+          "ci_upper": 21.283255086071982
+        },
+        "a-local-light": {
+          "candidate_mean": 735.8333333333334,
+          "reference_mean": 771.1666666666666,
+          "absolute_difference": -35.33333333333326,
+          "point_estimate": -4.581802463799434,
+          "ci_lower": -18.70653685674548,
+          "ci_upper": 8.163265306122458
+        }
+      },
+      "turnover": {
+        "base-hard-reset": {
+          "candidate_transitions": 49667,
+          "any_ordered_list_change": 2423,
+          "any_membership_change": 1329,
+          "ordered_list_change_percent": 4.878490748384239,
+          "membership_change_percent": 2.6758209676445124
+        },
+        "id-retain": {
+          "candidate_transitions": 49923,
+          "any_ordered_list_change": 2436,
+          "any_membership_change": 1392,
+          "ordered_list_change_percent": 4.879514452256475,
+          "membership_change_percent": 2.7882939727179856
+        },
+        "id-uniform90": {
+          "candidate_transitions": 46164,
+          "any_ordered_list_change": 2427,
+          "any_membership_change": 1367,
+          "ordered_list_change_percent": 5.25734338445542,
+          "membership_change_percent": 2.9611818733212028
+        },
+        "a-local-light": {
+          "candidate_transitions": 49152,
+          "any_ordered_list_change": 2501,
+          "any_membership_change": 1450,
+          "ordered_list_change_percent": 5.088297526041667,
+          "membership_change_percent": 2.9500325520833335
+        }
+      }
+    },
+    {
+      "map": "experiments/data/aamas2027/den520d.map",
+      "cases": [
+        "den-random-6",
+        "den-random-7",
+        "den-random-8"
+      ],
+      "d60_vs_base": {
+        "id-retain": {
+          "candidate_mean": 1251.5,
+          "reference_mean": 1231.6666666666667,
+          "absolute_difference": 19.833333333333258,
+          "point_estimate": 1.610284167794318,
+          "ci_lower": -1.6585365853658551,
+          "ci_upper": 8.074817518248167
+        },
+        "a-local-light": {
+          "candidate_mean": 1201.0,
+          "reference_mean": 1231.6666666666667,
+          "absolute_difference": -30.666666666666742,
+          "point_estimate": -2.489851150202982,
+          "ci_lower": -12.617886178861792,
+          "ci_upper": 9.561940650023558
+        }
+      },
+      "turnover": {
+        "base-hard-reset": {
+          "candidate_transitions": 29498,
+          "any_ordered_list_change": 2260,
+          "any_membership_change": 1046,
+          "ordered_list_change_percent": 7.661536375347481,
+          "membership_change_percent": 3.5460031188555154
+        },
+        "id-retain": {
+          "candidate_transitions": 32168,
+          "any_ordered_list_change": 2148,
+          "any_membership_change": 1038,
+          "ordered_list_change_percent": 6.67744342203432,
+          "membership_change_percent": 3.2268092514299926
+        },
+        "id-uniform90": {
+          "candidate_transitions": 31967,
+          "any_ordered_list_change": 2272,
+          "any_membership_change": 1091,
+          "ordered_list_change_percent": 7.107329433478275,
+          "membership_change_percent": 3.4128945475021117
+        },
+        "a-local-light": {
+          "candidate_transitions": 33419,
+          "any_ordered_list_change": 2294,
+          "any_membership_change": 1111,
+          "ordered_list_change_percent": 6.864358598402107,
+          "membership_change_percent": 3.3244561477004098
+        }
+      }
+    },
+    {
+      "map": "experiments/data/aamas2027/warehouse-20-40-10-2-2.map",
+      "cases": [
+        "warehouse-random-6",
+        "warehouse-random-7",
+        "warehouse-random-8"
+      ],
+      "d60_vs_base": {
+        "id-retain": {
+          "candidate_mean": 234.83333333333334,
+          "reference_mean": 259.0,
+          "absolute_difference": -24.166666666666657,
+          "point_estimate": -9.330759330759332,
+          "ci_lower": -27.019089574155654,
+          "ci_upper": 5.615550755939536
+        },
+        "a-local-light": {
+          "candidate_mean": 256.8333333333333,
+          "reference_mean": 259.0,
+          "absolute_difference": -2.1666666666666856,
+          "point_estimate": -0.8365508365508423,
+          "ci_lower": -31.277533039647576,
+          "ci_upper": 44.9244060475162
+        }
+      },
+      "turnover": {
+        "base-hard-reset": {
+          "candidate_transitions": 67826,
+          "any_ordered_list_change": 2511,
+          "any_membership_change": 1563,
+          "ordered_list_change_percent": 3.702120130923245,
+          "membership_change_percent": 2.304426031315425
+        },
+        "id-retain": {
+          "candidate_transitions": 69127,
+          "any_ordered_list_change": 2603,
+          "any_membership_change": 1699,
+          "ordered_list_change_percent": 3.7655330044700333,
+          "membership_change_percent": 2.4577950728369524
+        },
+        "id-uniform90": {
+          "candidate_transitions": 70211,
+          "any_ordered_list_change": 2485,
+          "any_membership_change": 1606,
+          "ordered_list_change_percent": 3.539331443790859,
+          "membership_change_percent": 2.287390864679324
+        },
+        "a-local-light": {
+          "candidate_transitions": 71363,
+          "any_ordered_list_change": 2510,
+          "any_membership_change": 1631,
+          "ordered_list_change_percent": 3.517228816053137,
+          "membership_change_percent": 2.28549808724409
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+map,policy,R_K_pct,success_pct,gain,notes
+Random,Reset,33.3,1.32,3.95,R_K is mean Top-K delay coverage over TACKLE table-selection calls; map-level mean of run-level means (seed then assignment)
+Random,Retain,33.6,1.39,3.93,
+Random,Uniform,33.7,1.40,3.92,
+Random,Local,33.3,1.39,3.90,
+Random,ADDRESS,,1.38,3.86,R_K not defined (select_calls=0)
+Random,Roulette,,1.33,3.96,R_K not defined (select_calls=0)
+Ost,Reset,54.6,33.96,22.21,
+Ost,Retain,54.3,34.48,22.27,
+Ost,Uniform,54.2,35.21,21.87,
+Ost,Local,54.8,34.77,22.51,
+Ost,ADDRESS,,33.74,22.06,R_K not defined
+Ost,Roulette,,33.63,22.04,R_K not defined
+Paris,Reset,53.0,13.71,29.63,
+Paris,Retain,54.3,13.72,29.51,
+Paris,Uniform,51.5,15.15,29.59,
+Paris,Local,51.2,14.73,28.89,
+Paris,ADDRESS,,13.27,31.97,R_K not defined
+Paris,Roulette,,13.81,29.69,R_K not defined
+Den,Reset,69.7,20.06,21.59,
+Den,Retain,71.7,17.90,22.28,
+Den,Uniform,69.3,18.73,21.51,
+Den,Local,70.3,17.71,21.72,
+Den,ADDRESS,,18.95,22.09,R_K not defined
+Den,Roulette,,18.49,21.20,R_K not defined
+Warehouse,Reset,52.1,11.74,34.75,
+Warehouse,Retain,51.5,11.77,35.17,
+Warehouse,Uniform,54.7,11.33,35.42,
+Warehouse,Local,54.5,11.15,35.48,
+Warehouse,ADDRESS,,8.89,37.22,R_K not defined
+Warehouse,Roulette,,12.54,35.27,R_K not defined

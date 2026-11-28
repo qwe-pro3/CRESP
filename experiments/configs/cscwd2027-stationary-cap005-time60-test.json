@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "name": "cscwd2027-stationary-cap005-time60-test",
+  "split": "test",
+  "mode": "time_budget",
+  "binary": "build/tackle",
+  "cmake_cache": "build/CMakeCache.txt",
+  "provenance_files": [
+    "build/build-info.json",
+    "scripts/dependencies.lock.env"
+  ],
+  "source_directory": "counterfactual-mapf-lns",
+  "working_directory": "counterfactual-mapf-lns",
+  "output_root": "experiments/runs/cscwd2027-stationary-cap005",
+  "require_release": true,
+  "time_limit_seconds": 60,
+  "max_iterations": 1000000,
+  "watchdog_seconds": 240,
+  "order_seed": 2026112817,
+  "seeds": [
+    0,
+    1
+  ],
+  "baseline_variant": "stationary",
+  "common_args": [
+    "--solver=LNS",
+    "--initAlgo=PP",
+    "--replanAlgo=PP",
+    "--sipp=1",
+    "--destroyStrategy=RandomWalk",
+    "--k=32",
+    "--neighborSize=8",
+    "--screen=0",
+    "--initLNS=1",
+    "--neighborCandidateSizes=0",
+    "--repairTimeLimit=0.05"
+  ],
+  "instances": [
+    {
+      "id": "random-random-6",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-6.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-7",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-7.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-8",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-8.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-9",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-9.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-10",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-10.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-11",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-11.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-12",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-12.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "random-random-13",
+      "map": "experiments/data/aamas2027/random-32-32-20.map",
+      "scenario": "experiments/data/aamas2027/random-32-32-20-random-13.scen",
+      "agent_counts": [
+        300
+      ]
+    },
+    {
+      "id": "ost-random-6",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-6.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-7",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-7.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-8",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-8.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-9",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-9.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-10",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-10.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-11",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-11.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-12",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-12.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "ost-random-13",
+      "map": "experiments/data/aamas2027/ost003d.map",
+      "scenario": "experiments/data/aamas2027/ost003d-random-13.scen",
+      "agent_counts": [
+        600
+      ]
+    },
+    {
+      "id": "paris-random-6",
+      "map": "experiments/data/aamas2027/Paris_1_256.map",
+      "scenario": "experiments/data/aamas2027/Paris_1_256-random-6.scen",
+      "agent_counts": [
+        1000
+      ]
+    },
+    {
+      "id": "paris-random-7",
+      "map": "experiments/data/aamas2027/Paris_1_256.map",
+      "scenario": "experiments/data/aamas2027/Paris_1_256-random-7.scen",
+      "agent_counts": [
+        1000
+      ]
+    },
+    {
+      "id": "paris-random-8",
+      "map": "experiments/data/aamas2027/Paris_1_256.map",
+      "scenario": "experiments/data/aamas2027/Paris_1_256-random-8.scen",
+      "agent_counts": [
+        1000
+      ]
+    },
+    {
+      "id": "den-random-6",
+      "map": "experiments/data/aamas2027/den520d.map",
+      "scenario": "experiments/data/aamas2027/den520d-random-6.scen",
+      "agent_counts": [
+        700
+      ]
+    },
+    {
+      "id": "den-random-7",
+      "map": "experiments/data/aamas2027/den520d.map",
+      "scenario": "experiments/data/aamas2027/den520d-random-7.scen",
+      "agent_counts": [
+        700
+      ]
+    },
+    {
+      "id": "den-random-8",
+      "map": "experiments/data/aamas2027/den520d.map",
+      "scenario": "experiments/data/aamas2027/den520d-random-8.scen",
+      "agent_counts": [
+        700
+      ]
+    },
+    {
+      "id": "warehouse-random-6",
+      "map": "experiments/data/aamas2027/warehouse-20-40-10-2-2.map",
+      "scenario": "experiments/data/aamas2027/warehouse-20-40-10-2-2-random-6.scen",
+      "agent_counts": [
+        1000
+      ]
+    },
+    {
+      "id": "warehouse-random-7",
+      "map": "experiments/data/aamas2027/warehouse-20-40-10-2-2.map",
+      "scenario": "experiments/data/aamas2027/warehouse-20-40-10-2-2-random-7.scen",
+      "agent_counts": [
+        1000
+      ]
+    },
+    {
+      "id": "warehouse-random-8",
+      "map": "experiments/data/aamas2027/warehouse-20-40-10-2-2.map",
+      "scenario": "experiments/data/aamas2027/warehouse-20-40-10-2-2-random-8.scen",
+      "agent_counts": [
+        1000
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "stationary",
+      "extra_args": [
+        "--algorithm=tackle-roulette-stationary",
+        "--cfSelectionMode=thompson",
+        "--memoryAssociation=endpoint"
+      ]
+    }
+  ],
+  "require_clean_build": false,
+  "decision_log": false,
+  "notes": "Exploratory Stationary (no table reset, rank-index retention) follow-up on the same 25 Confirmation001 test assignments and seeds, 0.05s repair cap. Uses the existing Release binary; require_clean_build is false because the workspace contains untracked cap06 report files. Not a fresh held-out confirmation."
+}

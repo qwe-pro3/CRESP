@@ -1,0 +1,14 @@
+{
+  "frozen_confirmation001_runs": 300,
+  "new_rows": 250,
+  "new_succeeded": 250,
+  "new_not_succeeded": 0,
+  "batches": [
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-acresp-time60-cap005-test-s0-447ed4a7a340e09d",
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-acresp-time60-cap005-test-s1-b01644497fc9c4a4",
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-acresp-time60-cap005-test-s2-e4e0e51401fe639e",
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-cap06-time60-test-s0-a2737d7b08edd1be",
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-cap06-time60-test-s1-a9d74eaf246060e5",
+    "experiments/runs/cscwd2027-cap06-acresp/cscwd2027-cap06-time60-test-s2-a22dc2acb9ec6034"
+  ]
+}

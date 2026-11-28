@@ -1,0 +1,327 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{stfloats}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{leftmargin=1.25em,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\textit{#1}}
+\algrenewcommand{\algorithmicrequire}{\textit{Input:}}
+\algrenewcommand{\algorithmicensure}{\textit{Output:}}
+\algrenewcommand{\algorithmicif}{\textit{if}}
+\algrenewcommand{\algorithmicthen}{\textit{then}}
+\algrenewcommand{\algorithmicelse}{\textit{else}}
+\algrenewcommand{\algorithmicend}{\textit{end}}
+\algrenewcommand{\algorithmicreturn}{\textit{return}}
+\algrenewcommand{\algorithmicwhile}{\textit{while}}
+\algrenewcommand{\algorithmicdo}{\textit{do}}
+\hyphenation{CRESP TACKLE ADDRESS Roulette A-CRESP ware-house multi-robot}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 3pt}
+\setlength{\floatsep}{6pt plus 2pt minus 3pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
+\begin{document}
+
+\title{CRESP: Evaluating Experience Retention\\
+for Collaborative Multi-Robot Path Repair}
+
+\author{\IEEEauthorblockN{Feng Miao, Junwen Ding, and Zhipeng L{\"u}\textsuperscript{*}}
+\IEEEauthorblockA{School of Computer Science and Technology,\\
+Huazhong University of Science and Technology,\\
+Luoyu Road 1037, 430074, Wuhan, China\\
+E-mail: D202287089@hust.edu.cn, junwending@hust.edu.cn, zhipeng.lv@hust.edu.cn\\
+\textsuperscript{*}Corresponding author: Zhipeng L{\"u}.}}
+
+\maketitle
+
+\begin{abstract}
+Multi-robot warehouses and urban service systems must coordinate on a shared roadmap while conflicts are repaired under a time budget. In anytime multi-agent path finding based on large neighborhood search, each repair neighborhood is grown from a seed agent, so seed selection is a coordination decision. TACKLE stores pairwise success and failure statistics in a conditional table, but clears the entire table whenever the ordered list of the $K$ most delayed agents changes, discarding evidence for pairs that remain. This paper studies CRESP, a Collaborative Experience-Retention framework for Seed selection in anytime multi-robot Path repair. Under a common LNS implementation we compare full reset, identity-aligned retention, discounting, the published ADDRESS selector, a delay-proportional sampler (Roulette), and an exploratory adaptive mix (A-CRESP) on 25 held-out MovingAI assignments. Across five maps, Roulette reduces the mean final delay by $8.10\%$ and $7.88\%$ relative to full reset under repair-time limits of $0.05$ and $0.6$ seconds, respectively. Identity-aligned retention, a no-reset rank-index control, and adaptive selection do not yield consistent improvements. The results suggest that retaining historical observations need not improve finite-budget seed selection when experience may be scarce, stale, or only weakly aligned with the objective.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multi-agent path finding, large neighborhood search, collaborative path repair, seed selection, experience retention, Thompson sampling
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+With the spread of warehouse automation and urban service robotics, many vehicles must coordinate on a shared floor plan~\cite{wurman2008kiva,li2021lifelong}. The same requirement appears in other settings in which agents share corridors or roadmaps: a feasible plan must be produced quickly, and remaining conflicts have to be repaired under a wall-clock budget. \emph{Multi-agent path finding} (MAPF) asks for collision-free paths on a graph~\cite{stern2019mapf,silver2005cooperative,sharon2015cbs}. When a feasible plan must be improved online, anytime large neighborhood search (LNS) is a standard approach~\cite{li2021mapflns,li2022mapflns2}. The solver starts from a feasible plan and repeatedly selects a subset of agents, replans that neighborhood, and keeps a repair that reduces total delay.
+
+The neighborhood is usually grown from a \emph{seed} agent. Seed selection determines which delayed robots are considered together and therefore which conflicts can be resolved before time runs out. Recent solvers treat this choice as a learning problem. ADDRESS samples among the currently most delayed agents~\cite{phan2025address}. TACKLE first draws an \emph{intent} agent from the delay distribution and, when that intent lies in the top-$K$ delayed set, queries a conditional table whose rows are intents and whose columns are candidate seeds~\cite{phan2026tackle}. Each cell stores Beta parameters updated from binary success and failure observations, and is read with Thompson sampling. Whenever the \emph{ordered} top-$K$ list changes---including a pure swap of ranks---TACKLE clears the whole table. Previously collected observations are discarded, including those for pairs that remain.
+
+This reset rule may discard useful observations. The delayed set often changes only in part, so a practical question is not only which selector wins on average, but when a coordinator should forget, keep, or ignore learned pairing statistics. This paper studies that question empirically. The contributions are as follows.
+
+\begin{enumerate}[1)]
+\item We introduce an identity-aligned migration rule that retains table cells whose agent identities remain in the candidate set, avoiding a full reset when only ranks change.
+\item Under a common LNS implementation, we compare full reset, identity-aligned retention, global and local discounting, the published ADDRESS selector, and a table-free delay-proportional sampler (Roulette), and we examine an exploratory adaptive mix of Roulette and identity retention (A-CRESP).
+\item Across two repair-time limits and 600 runs, we find that experience retention and more complex online learning need not improve finite-budget objective value. A possible explanation, which we treat as a hypothesis rather than a causal claim, is that useful experience is often scarce, may become stale after path changes, and is trained on a binary success signal that is only loosely aligned with search efficiency.
+\end{enumerate}
+
+\section{Related Work}
+
+Classical MAPF methods include prioritized planning and conflict-based search~\cite{silver2005cooperative,sharon2015cbs}. Lifelong and warehouse variants study traffic flow and guidance on large maps~\cite{li2021lifelong,chen2024traffic,zhang2024guidance}. Anytime LNS starts from a feasible plan and improves delay by iterative neighborhood repair, typically using prioritized planning or safe-interval path planning (SIPP) as the sub-solver~\cite{li2021mapflns,li2022mapflns2,phillips2011sipp}. Machine-learning and bandit methods have been used to choose neighborhoods or destroy heuristics~\cite{huang2022mllns,phan2024balance}. A recent reevaluation of LNS for MAPF discusses implementation choices that can dominate headline comparisons~\cite{tan2025reevaluation}.
+
+Our study is closest to work on seed selection. ADDRESS maintains per-agent delay statistics and uses Thompson sampling among currently delayed agents~\cite{phan2025address}. TACKLE instead learns a conditional intent--seed table and analyzes truncated counterfactual updates; its published implementation resets that table whenever the ordered top-$K$ list changes, and a Stationary variant without resets performed worse in the original study~\cite{phan2026tackle}. CRESP keeps TACKLE's table interface for the reset and retention policies, and compares them with discounting rules, ADDRESS, and Roulette on a common backend. The experiments concern finite-budget delay, not TACKLE's asymptotic learning analysis.
+
+Recent CSCWD studies have investigated adaptive strategy selection in shop scheduling~\cite{zhang2025strategy} and the coordination of production and vehicle routing decisions~\cite{peng2025fireworks}. In MAPF, a related coordination issue arises when selecting robots for joint replanning under shared spatial and computational constraints.
+
+\section{Problem Description}
+\label{sec:problem}
+
+\subsection{Anytime collaborative repair}
+We consider one-shot labeled MAPF on four-connected grids with static obstacles, where vertex and swapping conflicts are prohibited. An instance specifies a graph, a set of agents $\mathcal{A}=\{1,\ldots,n\}$, and a start--goal pair for each agent. A plan $\pi=(\pi_1,\ldots,\pi_n)$ is feasible if the paths are collision-free. In the implementation, the cost of $\pi_i$ is the number of time steps until arrival, equal to one less than the number of vertices in the recorded path. Waiting is a stay-in-place action and is included in that cost. After an agent arrives, it remains at its goal and occupies that cell for conflict checking, but this unbounded stay is not added to the path cost. Let $d(s_i,g_i)$ be the individual shortest-path cost from start to goal, which accounts for static obstacles but ignores other agents. The objective is total delay
+\begin{equation}
+D(\pi)=\sum_{i=1}^{n}\bigl(|\pi_i|-d(s_i,g_i)\bigr),
+\label{eq:delay}
+\end{equation}
+where $|\pi_i|$ denotes the arrival-time path cost. An anytime LNS solver starts from a feasible plan and, within a wall-clock budget $T$, repeatedly constructs a neighborhood of at most eight agents by a random walk from a selected seed and repairs their paths using prioritized planning with SIPP. An improving repair, meaning a strict decrease in total delay, is accepted; a failed or higher-cost repair is rolled back. We report $D(t)$ of the incumbent plan at wall-clock time $t$, and the area under the left-step delay curve (AUC) from the first feasible plan to the horizon. Both are lower-better. Prefix values at $15$ and $30$ seconds are taken from the same $60$-second runs; they are not independent short-budget experiments.
+
+\subsection{Seed table and candidate-set change}
+TACKLE draws an intent $q^{(k)}$ in proportion to the current delay vector at LNS iteration $k$. If $q^{(k)}$ belongs to the ordered list $L^{(k)}$ of the $K=32$ most delayed agents, the solver treats $q^{(k)}$ as the row of a $K\times K$ table $\Theta^{(k)}$ and samples a seed from that row by Thompson sampling; otherwise $q^{(k)}$ itself is used as the seed~\cite{phan2026tackle}. A table cell is therefore an ordered pair of agent identities. After a repair, the selected cell is updated with a binary success or failure label. As illustrated in Fig.~\ref{fig:concept}, $L^{(k)}$ is non-stationary: ranks may swap even when the unordered candidate set $\mathcal{A}_K$ is unchanged, and agents may enter or leave $\mathcal{A}_K$. An ordered-list reset discards every cell of $\Theta^{(k)}$ as soon as $L^{(k+1)}\neq L^{(k)}$.
+
+Writing $\delta_i^{(k)}$ for agent $i$'s delay and $\mathcal{A}_K^{(k)}$ for the Top-$K$ set at iteration $k$, Top-$K$ delay coverage is
+\begin{equation}
+R_K^{(k)}=\frac{\sum_{i\in\mathcal{A}_K^{(k)}}\delta_i^{(k)}}{\sum_{i\in\mathcal{A}}\delta_i^{(k)}}
+\label{eq:rk}
+\end{equation}
+whenever the total delay is positive. This ratio is mathematically defined for any policy that produces a current plan. In our logs it is accumulated only on positive-delay TACKLE table-selection calls; when the total delay is zero the solver terminates the search loop and does not record a coverage value. We therefore report mean $R_K$ only for the table policies (Reset, ID Retain, Uniform, and Local). Roulette and ADDRESS do not increment those counters, so their coverage is not reported.
+
+We also record the table-query rate
+\begin{equation}
+P_{\mathrm{query}}=\frac{N_{\mathrm{query}}}{N_{\mathrm{selection}}},
+\label{eq:pquery}
+\end{equation}
+where $N_{\mathrm{selection}}$ is the number of seed selections with positive total delay and $N_{\mathrm{query}}$ is the number of those selections that actually query the conditional table (the intent lies in the Top-$K$ set). This quantity is not the same as mean $R_K$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/concept.tex}}
+\caption{Candidate-set rank and membership changes, and representative seed-selection policies in CRESP. The marked cell $x$ in panel A is a potential conflict during candidate repair, not a conflict in the incumbent feasible plan.}
+\label{fig:concept}
+\end{figure}
+
+\section{The CRESP Framework}
+\label{sec:cresp}
+
+CRESP organizes seed selection and table management on a single backend. The solver starts from a feasible plan and, while wall-clock time remains, repeatedly forms the delayed candidate set and applies one policy-driven repair. The six base policies are instances of Algorithm~\ref{alg:cresp}. A-CRESP extends the base iteration with adaptive selector choice: it mixes ID Retain and Roulette for seed selection and additionally maintains the Retain table and two action values, as described below.
+
+\begin{algorithm}[t]
+\caption{One CRESP Iteration for the Six Base Policies}
+\label{alg:cresp}
+\small
+\begin{algorithmic}[1]
+\Require plan $\pi$, delays, table $\Theta$, previous list $L$, path-change mask $C$, policy $\rho$
+\Ensure updated plan $\pi$, table $\Theta$, list $L'$, and path-change mask $C'$
+\State $L'\leftarrow$ ordered top-$K$ delayed agents (delay-max heap; agents inserted in index order; no secondary tie key); $\mathcal{A}_K\leftarrow$ the set of $L'$
+\If{$\rho=\mathrm{Reset}$ and $L'\neq L$}
+  \State $\Theta\leftarrow$ $\mathrm{Beta}(1,1)$ prior on every cell
+\ElsIf{$\rho\in\{\mathrm{Retain},\mathrm{Uniform},\mathrm{Local}\}$}
+  \State migrate cells whose both identities remain in $\mathcal{A}_K$; evict the rest; initialize new cells as $\mathrm{Beta}(1,1)$
+  \If{$\rho=\mathrm{Uniform}$ and $C\neq\emptyset$}
+    \State set each remaining cell to $\alpha\leftarrow 1+\gamma(\alpha-1)$, $\beta\leftarrow 1+\gamma(\beta-1)$
+  \ElsIf{$\rho=\mathrm{Local}$}
+    \State apply the same map once to each remaining cell that involves at least one agent in $C$
+  \EndIf
+\EndIf
+\If{$\rho=\mathrm{Roulette}$}
+  \State sample seed $a\propto$ current delay (zero delay $\Rightarrow$ weight $0$)
+\ElsIf{$\rho=\mathrm{ADDRESS}$}
+  \State select $a$ by Thompson sampling over per-agent statistics (not the TACKLE conditional table)
+\Else
+  \State select $a$ by TACKLE intent sampling and table query
+\EndIf
+\State grow a neighborhood of at most eight agents by a random walk from $a$ and repair it with prioritized planning and SIPP
+\If{$\rho=\mathrm{ADDRESS}$}
+  \State update the selected agent's own success or failure statistics
+\ElsIf{$\rho\in\{\mathrm{Reset},\mathrm{Retain},\mathrm{Uniform},\mathrm{Local}\}$ and the conditional table was queried}
+  \State write $\alpha\leftarrow\alpha+1$ (success) or $\beta\leftarrow\beta+1$ (failure) in the queried cell
+\EndIf
+\State $C'\leftarrow$ agents with accepted path changes, or $\emptyset$ if the repair fails or is rolled back
+\State \Return updated $\pi$, $\Theta$, $L'$, and $C'$
+\end{algorithmic}
+\end{algorithm}
+
+The search also stops when all delays are zero. An intent outside the Top-$K$ set is used as the seed and does not update the conditional table; ADDRESS instead updates the selected agent's own statistics, and Roulette does not write learning statistics.
+
+\paragraph{Reset}
+keeps TACKLE's rule: if the ordered top-$K$ list changes, the entire table is replaced by the $\mathrm{Beta}(1,1)$ prior.
+
+\paragraph{ID Retain}
+indexes cells by agent identifiers rather than by rank. A cell is copied to the new table only when both of its agents remain in the next candidate set; evicted pairs return to the prior. No further discount is applied. If two successive candidate sets share $m$ agents, ID Retain keeps $\eta=m^{2}/K^{2}$ cells of the $K\times K$ table ($K=32$). When only the ordered list changes ($m=K$), the entire table is retained. Cell retention is not the same as observation-weighted retention, and we do not treat $\eta$ as an explanation of later map-level results.
+
+\paragraph{Uniform}
+uses the same identity migration as ID Retain, then applies a prior-preserving discount $\alpha\leftarrow 1+\gamma(\alpha-1)$, $\beta\leftarrow 1+\gamma(\beta-1)$ with $\gamma=0.9$ to every remaining cell after any nonempty path-change mask.
+
+\paragraph{Local}
+is an ablation, not a recommended default. It shares ID Retain's migration, but applies the same discount with $\gamma=0.9$ only to cells that involve at least one agent in the path-change mask. If both agents of a cell changed, the cell is discounted once, not twice. In the evaluated implementation, a success or failure label is written before the same repair's path-change mask is consumed at the next preparation, so a newly written success can then be discounted, whereas a rolled-back failure yields an empty mask and is not. We record this write-then-discount order as a limitation of the present implementation and do not claim that it accounts for the observed performance.
+
+\paragraph{Roulette}
+ignores the table and samples the seed with probability proportional to current delay; agents with zero delay receive zero weight.
+
+\paragraph{ADDRESS}
+is the published delay-based Thompson selector~\cite{phan2025address}, run on the same backend. It maintains per-agent statistics rather than TACKLE's two-dimensional conditional table.
+
+\paragraph{Stationary}
+is a no-reset control in the same implementation. It uses the same intent--seed table and rank indexing as Reset, but never clears the table when the ordered list changes; cells are kept by rank rather than by identity. This rule is distinct from ID Retain and is not a bit-exact reproduction of the original TACKLE variant.
+
+\paragraph{A-CRESP}
+is an exploratory $\varepsilon$-greedy mix of Roulette and ID Retain, evaluated after the six base policies rather than as one of them. Both action values start at $Q_h=0$. At each iteration, with probability $\varepsilon=0.1$ the rule is chosen uniformly at random; otherwise the rule with the larger $Q_h$ is selected, and ties, including the initial tie at zero, are broken uniformly at random. The action values follow $Q_h\leftarrow (1-\lambda)Q_h+\lambda r^{(k)}$ with $\lambda=0.2$ and $r^{(k)}=(D(\pi^{(k)})-D(\pi^{(k+1)}))/\max(\Delta t,10^{-6})$, where $\Delta t$ is the wall time of seed selection, neighborhood generation, and repair, including iterations with $r^{(k)}=0$. Only the chosen rule's action value is updated. Both $\lambda$ and $\varepsilon$ were fixed a priori and were not tuned on the test assignments. The ID Retain table is prepared and migrated on every iteration, including Roulette selections; a table cell is written only when ID Retain is selected and the intent lies in the Top-$K$ set.
+
+All policies use the same implementation corrections. The per-repair time limit is $0.05$ seconds in the initial study and $0.6$ seconds in the follow-up; the former is one-twelfth of the latter, and both limits are also clipped by remaining global time.
+
+\section{Experimental Studies}
+\label{sec:exp}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+We evaluate the six base policies on 25 start--goal assignments from five MovingAI maps, with $300$--$1{,}000$ agents per instance~\cite{stern2019mapf}. The maps follow the usual TACKLE/MovingAI taxonomy: a $32\times 32$ random grid with $20\%$ obstacles (Random, $300$ agents), the game maps ost003d (Ost, $600$ agents) and den520d (Den, $700$ agents), the city map Paris\_1\_256 (Paris, $1000$ agents), and warehouse-20-40-10-2-2 (Warehouse, $1000$ agents).\footnote{https://movingai.com/benchmarks/mapf.html} On Random and Ost we use eight previously unused random assignments (scenarios~$6$--$13$); on Paris, Den, and Warehouse we use three (scenarios~$6$--$8$). These assignments were not used for design or parameter choices. Random was designated the primary map before held outcomes were observed. The study is held out at the assignment level, not at the map level.
+
+The initial plan is generated by prioritized planning. If that procedure does not return a feasible solution and time remains, InitLNS is run with the remaining budget. Each of the six base policies is run twice per assignment under a $60$-second wall-clock budget that includes this initialization time, yielding $25\times 2\times 6=300$ runs. Search continues until the cutoff expires, all delays are zero, or a cap of $1{,}000{,}000$ LNS iterations is reached. An additional $50$ runs evaluate Stationary at the $0.05$-second repair limit on the same assignments and seeds. A further $250$ runs examine a longer repair-time limit and the adaptive variant A-CRESP: 50 runs of A-CRESP at the $0.05$-second cap, and 200 runs of Reset, ID Retain, Roulette, and A-CRESP at the $0.6$-second cap. These $300$ follow-up runs are exploratory rather than a fresh held-out confirmation, for a total of $600$ runs. The original TACKLE implementation uses a repair-time limit proportional to the overall search budget. We additionally evaluate a $0.6$-second limit under our common implementation to examine the sensitivity of the results to this setting. Since the original implementation was not evaluated directly, our conclusions are restricted to the policies compared within this framework. All experiments use the same LNS implementation and computing platform, a MacBook Air with an Apple M5 processor (10 cores: 4 performance and 6 efficiency) and $32$\,GB of memory, with a Release binary built by Apple Clang $21.0.0$. All returned solutions were independently checked for feasibility. Source and supplementary result files are available online.\footnote{\url{https://github.com/qwe-pro3/CRESP}}
+
+Map-level means average the two seeds within each assignment and then average assignments; delays are not pooled across maps. Relative changes use Reset as the reference unless stated otherwise, are computed from unrounded values, and are lower-better. Multi-map summaries use the equal-weight mean of the five map-level relative changes and describe this map set only. Unless otherwise noted, the associated $95\%$ intervals are post hoc percentile intervals obtained by resampling assignments within each map ($10{,}000$ replicates). A confidence interval that includes zero does not establish equivalence. A descriptive inventory over the $25$ assignments counts how many assignment means are better by more than $5\%$, within $\pm 5\%$, or worse by more than $5\%$; it is not a test of equivalence.
+
+\subsection{Overall Performance}
+\label{sec:overall}
+The first question is whether experience retention improves final solution quality. Table~\ref{tab:d60} reports mean $D(60)$ at the $0.05$-second repair limit. Roulette attains the best equal-weight average, reducing delay by $8.10\%$ relative to Reset (post hoc $95\%$ interval $[-13.52\%,-1.46\%]$). The advantage is largest on Den, Warehouse, and Paris. Identity-aligned retention yields only a modest and inconsistent change ($-0.98\%$, $[-6.49\%,+5.03\%]$). A no-reset Stationary control reduces the equal-weight mean by $4.09\%$ (post hoc $95\%$ interval $[-9.24\%,+1.71\%]$), but the interval includes zero. It is stronger than ID Retain on Ost and Den and weaker on the other three maps, so a retention benefit does not come only from identity alignment. Uniform and Local are similarly inconclusive ($-1.32\%$ and $-1.03\%$), and ADDRESS is worse on average ($+4.30\%$). At the instance level, Roulette is better by more than $5\%$ on $7$ of $25$ assignments, within $\pm 5\%$ on $15$, and worse on $3$; the corresponding counts for ID Retain are $5$, $13$, and $7$, and for Stationary $8$, $13$, and $4$. On the pre-specified primary map (Random), the pre-specified comparison of Local versus Reset is inconclusive ($-0.16\%$, $[-1.57\%,+1.26\%]$). A post hoc comparison shows that identity-aligned retention improves the final delay on this map by $1.72\%$ ($[-3.11\%,-0.57\%]$), but that improvement does not generalize across maps. Local is $1.59\%$ worse than undiscounted ID Retain on Random ($[0.70\%,2.32\%]$). Retaining experience can therefore be beneficial in particular settings, whereas the evaluated local discounting rule does not improve on identity retention here. Across the five maps, however, preserving historical observations is not sufficient by itself to improve seed selection within this search budget.
+
+\begin{table}[t]
+\centering
+\caption{Mean $D(60)$ at the $0.05$-second cap and relative change (\%) versus Reset. Lower is better. Stat.\ denotes the no-reset rank-index control. Mean rel.\ is the equal-weight five-map average, from unrounded values.}
+\label{tab:d60}
+\setlength{\tabcolsep}{2.2pt}
+{\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Map ($N$) & Reset & Retain & Stat. & Uniform & Local & ADDRESS & Roulette \\
+\midrule
+Random (300)     & 2754.9 & \textbf{2707.6} & 2743.4 & 2718.9 & 2750.5 & 2913.0 & 2735.0 \\
+                 &        & $\mathbf{-1.72}$ & $-0.42$ & $-1.30$ & $-0.16$ & $+5.74$ & $-0.72$ \\
+Ost (600)        & 4460.1 & 4697.7 & \textbf{4217.9} & 4393.6 & 4590.9 & 4396.8 & 4417.8 \\
+                 &        & $+5.33$ & $\mathbf{-5.43}$ & $-1.49$ & $+2.93$ & $-1.42$ & $-0.95$ \\
+Paris (1000)     & 771.2  & 765.2  & 799.2  & 767.7  & 735.8  & 833.3  & \textbf{699.2} \\
+                 &        & $-0.78$ & $+3.63$ & $-0.45$ & $-4.58$ & $+8.06$ & $\mathbf{-9.34}$ \\
+Den (700)        & 1231.7 & 1251.5 & 1104.3 & 1175.2 & 1201.0 & 1109.3 & \textbf{1003.2} \\
+                 &        & $+1.61$ & $-10.34$ & $-4.59$ & $-2.49$ & $-9.93$ & $\mathbf{-18.55}$ \\
+Warehouse (1000) & 259.0  & 234.8  & 238.5  & 262.2  & 256.8  & 308.3  & \textbf{230.7} \\
+                 &        & $-9.33$ & $-7.92$ & $+1.22$ & $-0.84$ & $+19.05$ & $\mathbf{-10.94}$ \\
+Mean rel.        & $0$    & $-0.98$ & $-4.09$ & $-1.32$ & $-1.03$ & $+4.30$ & $\mathbf{-8.10}$ \\
+\bottomrule
+\end{tabular}}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Relative change (\%) in 60-second AUC versus Reset at the $0.05$-second cap. Lower is better. Mean is the equal-weight average of the five map-level relatives, computed from unrounded values.}
+\label{tab:auc}
+\setlength{\tabcolsep}{3.4pt}
+{\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Map & Retain & Stat. & Uniform & Local & ADDRESS & Roulette \\
+\midrule
+Random & \textbf{$-0.90$} & $+0.16$ & $-0.75$ & $+0.43$ & $+6.37$ & $-0.32$ \\
+Ost & $+2.97$ & $\mathbf{-1.78}$ & $+2.68$ & $+3.18$ & $+0.04$ & $-0.71$ \\
+Paris & $+4.47$ & $+2.21$ & $+6.70$ & $+2.84$ & $-2.68$ & $\mathbf{-7.73}$ \\
+Den & $+0.22$ & $\mathbf{-5.88}$ & $+4.41$ & $-5.55$ & $-0.48$ & $-3.67$ \\
+Warehouse & $+2.22$ & $+7.90$ & $+10.86$ & $+8.66$ & $\mathbf{-0.92}$ & $+2.31$ \\
+Mean & $+1.79$ & $+0.52$ & $+4.78$ & $+1.91$ & $+0.47$ & $\mathbf{-2.02}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Anytime Performance}
+\label{sec:anytime}
+Final solution quality and search-trajectory quality are not the same. Table~\ref{tab:auc} and Fig.~\ref{fig:anytime} show that Roulette remains the strongest policy on average for AUC ($-2.02\%$, $[-5.91\%,+2.14\%]$), but the interval includes zero, and the Warehouse result changes sign: Roulette improves $D(60)$ by $10.94\%$ while its AUC is $2.31\%$ worse than Reset. The figure's lower-right panel summarizes instance-level performance relative to Reset at $D(60)$ for the same $25$ assignments.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anytime-inventory.pdf}
+\caption{Relative change in mean delay at the $15$, $30$, and $60$ second marks of the same $60$-second runs. Vertical scales differ across maps. The lower-right panel shows instance-level performance relative to Reset at $D(60)$.}
+\label{fig:anytime}
+\end{figure*}
+
+Iteration-level traces on Warehouse help explain this pattern. The first feasible plans occur at similar times with identical initial delays, so the sign change is not an artifact of initialization time or of the AUC integration window. Almost all of the opening delay is removed in the first $15$ seconds (Reset mean $D$ from $45890.8$ to $505.8$; Roulette to $354.0$). Full trajectories show, however, that Roulette's mean delay is higher through most of the first $12$ seconds, when residual delay is still large, and falls below Reset only afterwards. Because AUC integrates the entire curve, that early deficit outweighs the later advantage visible at the $15$, $30$, and $60$ second checkpoints. After $15$ seconds both success rates fall below $2\%$, and Reset does not overtake the lead.
+
+\subsection{Understanding Experience Retention}
+\label{sec:mechanism}
+Why, then, might retention fail to improve $D(60)$? We organize the evidence around three observations and a hypothesis that remains unverified.
+
+Frequent resets can limit the amount of experience available to the seed selector. Table~\ref{tab:mech} reports ordered-list change rates and the mean number of table preparations and learning observations between Reset clears. Except on the random grid, the table is typically cleared after only a few dozen preparations, during which relatively few observations are collected. Identity-aligned retention avoids these clears, but preserving more observations does not necessarily improve later decisions.
+
+\begin{table}[t]
+\centering
+\caption{Reset experience accumulation at the $0.05$-second cap. Change is the ordered-list change rate. Preps./reset and Obs./reset are table preparations and learning observations between clears. Entries are means of per-run ratios, then assignment means.}
+\label{tab:mech}
+\setlength{\tabcolsep}{5.0pt}
+{\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Map & Change (\%) & Preps./reset & Obs./reset \\
+\midrule
+Random & 0.31 & 330.41 & 110.25 \\
+Ost & 9.41 & 10.73 & 5.93 \\
+Paris & 4.90 & 20.49 & 10.81 \\
+Den & 7.72 & 13.10 & 9.15 \\
+Warehouse & 3.75 & 27.03 & 13.14 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Path changes may also render earlier pairing statistics less relevant. Mean $R_K$ on positive-delay table-selection calls is $33.3\%$ (Reset) and $33.6\%$ (ID Retain) on Random, and $52.1\%$ and $51.5\%$ on Warehouse; the corresponding query rates $P_{\mathrm{query}}$ are $33.4\%$ and $33.7\%$, and $52.2\%$ and $51.5\%$. A substantial fraction of delay therefore lies outside the table, and a substantial fraction of seed selections never query it. ID Retain is comparatively stronger on the relatively stable random grid and weaker on Ost, where the ordered list changes much more often, but that association is not evidence that candidate-set stability causes retention to succeed. A plausible, still unverified, hypothesis is that experience retention is useful only when the retained observations remain relevant to subsequent repair decisions.
+
+Finally, the learning reward is only loosely aligned with the optimization objective. The table is updated with a binary success or failure label, which does not encode the magnitude of delay reduction, the time spent on a repair, or the contribution to $D(60)$. On Warehouse, full-run success rates and mean accepted gains stay close (Roulette $12.54\%$ and $35.27$ versus Reset $11.74\%$ and $34.75$), yet the early trajectories differ. In a finite budget, a selector that more often opens a useful neighborhood in the first seconds can finish ahead even if its learned success rate is similar.
+
+\subsection{Sensitivity to Repair Caps and Adaptive Selection}
+\label{sec:cap}
+The remaining question is whether the main $D(60)$ ranking is an artifact of the short $0.05$-second repair limit, and whether an adaptive mix of Roulette and ID Retain can recover the best of both. Table~\ref{tab:cap} reports the $0.6$-second follow-up. Roulette remains the strongest average policy ($-7.88\%$, $[-11.89\%,-2.93\%]$). ID Retain shows no consistent improvement ($+1.23\%$, $[-3.88\%,+7.96\%]$).
+
+A-CRESP does not improve upon Roulette on average under either repair-time limit. At the $0.05$-second cap its equal-weight $D(60)$ change versus Reset is $-0.01\%$ ($[-5.68\%,+6.45\%]$), while its AUC is $21.40\%$ worse ($[+15.72\%,+27.57\%]$). At the $0.6$-second cap the corresponding $D(60)$ change is $-3.94\%$ ($[-7.29\%,+0.29\%]$), still behind Roulette. Relative to Roulette, A-CRESP is $8.92\%$ and $4.75\%$ worse in equal-weight $D(60)$ at the two caps. Its early search on Warehouse is particularly poor: mean $D(15)$ is $4258.5$, against $505.8$ for Reset and $354.0$ for Roulette, before it recovers by $D(30)$. Switching between selectors on short-term rewards can be ineffective when search gains are highly uneven. We do not recommend Local or A-CRESP as default rules under the present test setting.
+
+\begin{table}[t]
+\centering
+\caption{Mean $D(60)$ at the $0.6$-second cap and relative change (\%) versus Reset. Lower is better. Mean rel.\ is the equal-weight five-map average, computed from unrounded values.}
+\label{tab:cap}
+\setlength{\tabcolsep}{3.0pt}
+{\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Map & Reset & Retain & Roulette & A-CRESP \\
+\midrule
+Random & 2797.6 & 2754.5 ($-1.54$) & 2775.2 ($-0.80$) & \textbf{2753.0} ($-1.60$) \\
+Ost & \textbf{4850.2} & 5159.1 ($+6.37$) & 4884.5 ($+0.71$) & 4879.0 ($+0.59$) \\
+Paris & 770.2 & 776.2 ($+0.78$) & \textbf{744.7} ($-3.31$) & 770.5 ($+0.04$) \\
+Den & 1354.5 & 1399.3 ($+3.31$) & \textbf{1045.3} ($-22.83$) & 1169.8 ($-13.63$) \\
+Warehouse & 264.2 & 256.8 ($-2.78$) & \textbf{229.3} ($-13.19$) & 250.7 ($-5.11$) \\
+Mean rel. & $0$ & $+1.23$ & $\mathbf{-7.88}$ & $-3.94$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The relative ranking observed here differs from that reported in the original TACKLE study~\cite{phan2026tackle}. For $1000$-agent Warehouse and City instances, that study reported cost improvements of at least $76\%$ and $60\%$, respectively, over Roulette Wheel. Because the two studies use different implementations and evaluation settings, a direct reproduction is needed before attributing this difference to the learning mechanism itself.
+
+\section{Conclusion}
+
+This paper studied seed selection and experience management in anytime MAPF-LNS, comparing a full-reset baseline, a no-reset rank-index control, identity-aligned retention, discounting rules, existing selectors, and an exploratory adaptive mix. On the present maps, implementation, budgets, and metrics, a simple delay-proportional sampler attained the best average final delay, while retaining or adapting historical experience did not yield a stable improvement. Finite-budget seed selection should not assume that more experience, or a more elaborate learner, will improve the objective. A main limitation is that the conclusions are restricted to these maps, this common implementation, and the reported budgets and metrics.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

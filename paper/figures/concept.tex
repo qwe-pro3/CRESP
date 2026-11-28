@@ -1,0 +1,98 @@
+% Column-width line-art concept sketch. Sizes are in mm so the figure is
+% readable at \columnwidth without aggressive shrinking.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\scriptsize\sffamily,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+]
+  \def\lw{0.5pt}
+  \tikzset{
+    panel/.style={draw, line width=\lw},
+    ttl/.style={font=\scriptsize\sffamily, anchor=west, inner sep=0.4pt},
+    tiny/.style={font=\tiny\sffamily},
+    idbox/.style={draw, line width=0.45pt, inner sep=0.8pt,
+      minimum width=5.0mm, minimum height=3.8mm, font=\tiny\sffamily, align=center},
+  }
+
+  % ========== Panel A ==========
+  \draw[panel] (0,22) rectangle (28.5,54.5);
+  \node[ttl] at (0.8,51.8) {A. Shared roadmap};
+  \def\ox{4.0}\def\oy{27.5}\def\s{4.15}
+  \foreach \i in {0,...,4} {
+    \foreach \j in {0,...,4} {
+      \draw[line width=0.35pt] ({\ox+\i*\s},{\oy+\j*\s}) rectangle ({\ox+(\i+1)*\s},{\oy+(\j+1)*\s});
+    }
+  }
+  \foreach \ix/\iy in {1/0,1/1,3/3,0/4,4/1} {
+    \filldraw[fill=black!20, draw, line width=0.35pt]
+      ({\ox+\ix*\s},{\oy+\iy*\s}) rectangle ({\ox+(\ix+1)*\s},{\oy+(\iy+1)*\s});
+  }
+  \filldraw[fill=white, draw, line width=0.5pt]
+    ({\ox+2*\s},{\oy+2*\s}) rectangle ({\ox+3*\s},{\oy+3*\s});
+  \node[tiny, font=\tiny\sffamily] at ({\ox+2.5*\s},{\oy+2.5*\s}) {x};
+  \foreach \ix/\iy/\name in {0.5/3.5/1,3.5/4.5/2,4.5/2.5/3,0.5/0.5/4} {
+    \filldraw[fill=white, draw, line width=0.55pt]
+      ({\ox+\ix*\s},{\oy+\iy*\s}) circle (1.45mm);
+    \node[tiny] at ({\ox+\ix*\s},{\oy+\iy*\s}) {\name};
+  }
+  \draw[line width=0.6pt, dashed]
+    ({\ox+0.5*\s},{\oy+3.5*\s}) -- ({\ox+2.5*\s},{\oy+3.5*\s}) -- ({\ox+2.5*\s},{\oy+0.5*\s});
+  \draw[line width=0.6pt, densely dotted]
+    ({\ox+3.5*\s},{\oy+4.5*\s}) -- ({\ox+2.5*\s},{\oy+4.5*\s}) -- ({\ox+2.5*\s},{\oy+2.5*\s}) -- ({\ox+4.5*\s},{\oy+2.5*\s});
+  \node[tiny, anchor=west] at (1.0,24.0) {\shortstack[l]{Potential conflict at $x$\\during candidate repair.}};
+
+  % ========== Panel B ==========
+  \draw[panel] (30.0,22) rectangle (86.0,54.5);
+  \node[ttl] at (30.8,51.8) {B. Candidate set $\mathcal{A}_K$ (top $K{=}32$)};
+  \node[tiny, anchor=east] at (37.2,46.0) {$L$:};
+  \foreach \i/\v in {0/7,1/3,2/12,3/5,4/11} {
+    \node[idbox] at ({42.2+\i*8.0},46.0) {\v};
+  }
+  \node[tiny] at (83.0,46.0) {$\cdots$};
+  \node[tiny, anchor=east] at (37.2,38.2) {$L'$:};
+  \foreach \i/\v in {0/3,1/7,2/12,3/5,4/11} {
+    \node[idbox, fill=black!8] at ({42.2+\i*8.0},38.2) {\v};
+  }
+  \node[tiny, anchor=west] at (38.0,33.8) {Rank swap: same identities, new order.};
+  \node[tiny, anchor=east] at (37.2,28.8) {$L''$:};
+  \foreach \i/\v in {0/7,1/3,2/9,3/5,4/11} {
+    \node[idbox, fill=black!8] at ({42.2+\i*8.0},28.8) {\v};
+  }
+  \draw[line width=0.5pt] ({42.2+2*8.0-2.7},{28.8-2.15}) rectangle ({42.2+2*8.0+2.7},{28.8+2.15});
+  \node[tiny, anchor=west] at (38.0,24.2) {Membership change: 12 leaves, 9 enters.};
+
+  % ========== Panel C ==========
+  \draw[panel] (0,0) rectangle (86.0,20.5);
+  \node[ttl] at (0.8,17.8) {C. Representative policies};
+  % vertical separators
+  \draw[line width=0.35pt] (26.5,1.0) -- (26.5,16.6);
+  \draw[line width=0.35pt] (54.0,1.0) -- (54.0,16.6);
+  % Reset
+  \node[tiny, anchor=west] at (1.0,14.6) {Reset: clear $\Theta$.};
+  \foreach \i in {0,1,2,3} {
+    \foreach \j in {0,1,2} {
+      \draw[line width=0.3pt] ({2.2+\i*2.8},{3.8+\j*2.3}) rectangle ({2.2+(\i+1)*2.8},{3.8+(\j+1)*2.3});
+    }
+  }
+  \node[tiny] at (7.8,2.2) {$\mathrm{Beta}(1,1)$};
+  % Retain
+  \node[tiny, anchor=west] at (27.4,14.6) {ID Retain: keep surviving IDs.};
+  \foreach \i in {0,1,2,3} {
+    \foreach \j in {0,1,2} {
+      \pgfmathtruncatemacro{\ff}{((\i==2)||(\j==2))?0:18}
+      \draw[line width=0.3pt, fill=black!\ff]
+        ({28.6+\i*2.8},{3.8+\j*2.3}) rectangle ({28.6+(\i+1)*2.8},{3.8+(\j+1)*2.3});
+    }
+  }
+  \node[tiny] at (34.2,2.2) {\shortstack{Evict cells of\\departing agents}};
+  % Roulette
+  \node[tiny, anchor=west] at (55.0,14.6) {Roulette: sample $\propto$ delay.};
+  \foreach \i/\h/\lab in {0/8.6/7,1/5.6/3,2/3.8/12,3/2.6/5,4/1.1/0} {
+    \draw[line width=0.35pt, fill=black!15]
+      ({55.6+\i*5.8},3.6) rectangle ({55.6+\i*5.8+4.2},{3.6+\h});
+    \node[tiny] at ({55.6+\i*5.8+2.1},2.2) {\lab};
+  }
+
+\end{tikzpicture}

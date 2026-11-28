@@ -1,0 +1,107 @@
+{
+  "n_stationary_runs": 50,
+  "n_failed": 0,
+  "memory_mode": [
+    "rank-retain"
+  ],
+  "hard_resets_values": [
+    0
+  ],
+  "equal_weight_d60_stat_vs_reset": -4.093279852915781,
+  "equal_weight_d60_stat_vs_reset_ci": [
+    -9.236697419986687,
+    1.7103753389165535
+  ],
+  "equal_weight_d60_retain_vs_reset": -0.9776173999676964,
+  "equal_weight_d60_stat_vs_retain": -2.928366781252422,
+  "equal_weight_d60_stat_vs_retain_ci": [
+    -5.824287796936338,
+    0.21191732351915563
+  ],
+  "equal_weight_auc_stat_vs_reset": 0.5219075676318747,
+  "equal_weight_auc_stat_vs_reset_ci": [
+    -1.5138101607821757,
+    2.386878725899753
+  ],
+  "inventory_stat_vs_reset": {
+    "better_gt5": 8,
+    "within_5": 13,
+    "worse_gt5": 4
+  },
+  "bootstrap_seed": 20260920,
+  "bootstrap_replicates": 10000,
+  "map_d60": {
+    "Random": {
+      "reset": 2754.875,
+      "stationary": 2743.4375,
+      "retain": 2707.5625,
+      "stat_vs_reset": -0.4151731022278688,
+      "retain_vs_reset": -1.7174100458278507,
+      "stat_vs_retain": 1.324992497864777
+    },
+    "Ost": {
+      "reset": 4460.0625,
+      "stationary": 4217.9375,
+      "retain": 4697.6875,
+      "stat_vs_reset": -5.428735583862334,
+      "retain_vs_reset": 5.3278401367693835,
+      "stat_vs_retain": -10.212471561805677
+    },
+    "Paris": {
+      "reset": 771.1666666666666,
+      "stationary": 799.1666666666666,
+      "retain": 765.1666666666666,
+      "stat_vs_reset": 3.6308623298033282,
+      "retain_vs_reset": -0.7780419278149989,
+      "stat_vs_retain": 4.443476366804617
+    },
+    "Den": {
+      "reset": 1231.6666666666667,
+      "stationary": 1104.3333333333333,
+      "retain": 1251.5,
+      "stat_vs_reset": -10.338294993234113,
+      "retain_vs_reset": 1.6102841677943105,
+      "stat_vs_retain": -11.759222266613403
+    },
+    "Warehouse": {
+      "reset": 259.0,
+      "stationary": 238.5,
+      "retain": 234.83333333333334,
+      "stat_vs_reset": -7.915057915057915,
+      "retain_vs_reset": -9.330759330759326,
+      "stat_vs_retain": 1.5613910574875758
+    }
+  },
+  "map_auc": {
+    "Random": {
+      "reset": 182546.3168771875,
+      "stationary": 182829.26755250146,
+      "retain": 180895.45062068748,
+      "stat_vs_reset": 0.1550021277637358
+    },
+    "Ost": {
+      "reset": 497481.9364069375,
+      "stationary": 488638.9464906877,
+      "retain": 512234.979030125,
+      "stat_vs_reset": -1.7775499508822856
+    },
+    "Paris": {
+      "reset": 170585.37666749998,
+      "stationary": 174348.62318266724,
+      "retain": 178204.5250291667,
+      "stat_vs_reset": 2.2060780288936934
+    },
+    "Den": {
+      "reset": 180229.53645433334,
+      "stationary": 169635.53867383333,
+      "retain": 180628.245668,
+      "stat_vs_reset": -5.878058607327286
+    },
+    "Warehouse": {
+      "reset": 191256.69899983334,
+      "stationary": 206373.75517666584,
+      "retain": 195511.03246233333,
+      "stat_vs_reset": 7.904066239711516
+    }
+  }
+}

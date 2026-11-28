@@ -1,0 +1,34 @@
+{
+  "n_stationary_runs": 50,
+  "n_failed": 0,
+  "memory_mode": [
+    "rank-retain"
+  ],
+  "hard_resets_values": [
+    0
+  ],
+  "equal_weight_d60_stat_vs_reset": -4.093279852915781,
+  "equal_weight_d60_stat_vs_reset_ci": [
+    -9.236697419986687,
+    1.7103753389165535
+  ],
+  "equal_weight_d60_retain_vs_reset": -0.9776173999676964,
+  "equal_weight_d60_stat_vs_retain": -2.928366781252422,
+  "equal_weight_d60_stat_vs_retain_ci": [
+    -5.824287796936338,
+    0.21191732351915563
+  ],
+  "equal_weight_auc_stat_vs_reset": 0.5219075676318747,
+  "equal_weight_auc_stat_vs_reset_ci": [
+    -1.5138101607821757,
+    2.386878725899753
+  ],
+  "inventory_stat_vs_reset": {
+    "better_gt5": 8,
+    "within_5": 13,
+    "worse_gt5": 4
+  },
+  "bootstrap_seed": 20260920,
+  "bootstrap_replicates": 10000,
+  "note": "CIs are post hoc 95% percentile intervals; assignment resampling within map, then equal-weight five-map mean; Python random.Random(20260920), linear percentile. A reimplementation of the published Retain-vs-Reset interval with this code yields about [-6.56, +5.03] versus the paper's previously reported [-6.49, +5.03]. Existing published intervals were left unchanged."
+}

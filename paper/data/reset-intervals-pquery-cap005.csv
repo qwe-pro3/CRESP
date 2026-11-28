@@ -1,0 +1,11 @@
+map,policy,prepares_between_hard_resets,observations_per_hard_reset,rank_change_rate_pct,P_query_pct,R_K_pct,n_assignments,aggregation,source
+Random,Reset,330.409,110.254,0.312075,33.35,33.3,8,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Ost,Reset,10.728,5.93093,9.40901,54.99,54.6,8,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Paris,Reset,20.4905,10.8066,4.89577,53.05,53.0,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Den,Reset,13.0952,9.15493,7.71629,69.82,69.7,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Warehouse,Reset,27.0265,13.1377,3.74555,52.18,52.1,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Random,Retain,,,,33.66,33.6,8,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Ost,Retain,,,,54.53,54.3,8,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Paris,Retain,,,,53.76,54.3,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Den,Retain,,,,71.35,71.7,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
+Warehouse,Retain,,,,51.45,51.5,3,"mean of per-run ratios, then assignment mean (seeds first)",Confirmation001 all-runs.csv; R_K from mechanism-rk-success-gain-cap005.csv
